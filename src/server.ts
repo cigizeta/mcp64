@@ -62,6 +62,27 @@ try {
   process.exit(1);
 }
 
+// The icon Claude shows on the board. Claude accepts only an inline PNG or
+// JPEG under 10 KB (no SVG, no URL) and ignores any other without an error,
+// so a bad file is caught here.
+const ICON_MAX_BYTES = 10_000;
+let iconPng: Buffer;
+try {
+  iconPng = readFileSync(new URL("../assets/mcp64-icon.png", import.meta.url));
+} catch {
+  console.error("assets/mcp64-icon.png missing: make it from assets/mcp64-icon.svg, 128x128");
+  process.exit(1);
+}
+if (iconPng.length >= ICON_MAX_BYTES) {
+  console.error(`assets/mcp64-icon.png is ${iconPng.length} bytes: it must be under ${ICON_MAX_BYTES}`);
+  process.exit(1);
+}
+const ICON = {
+  src: `data:image/png;base64,${iconPng.toString("base64")}`,
+  mimeType: "image/png",
+  sizes: ["128x128"],
+};
+
 // Every database indexes positions by this hash: a wrong one would make
 // every lookup silently miss.
 checkHash();
@@ -206,7 +227,7 @@ function authorized(req: IncomingMessage): boolean {
 }
 
 function buildMcpServer(): McpServer {
-  const server = new McpServer({ name: "mcp64", version: MCP64_VERSION });
+  const server = new McpServer({ name: "mcp64", version: MCP64_VERSION, icons: [ICON] });
 
   registerAppResource(
     server,
