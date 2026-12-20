@@ -40,7 +40,7 @@ finished games are stored.
 ## Requirements
 
 - A Claude plan that allows custom connectors (claude.ai).
-- Node.js 24, pinned through [Volta](https://volta.sh) in `package.json`.
+- Node.js 24, pinned through [mise](https://mise.jdx.dev) in `mise.toml`.
 - An [ngrok](https://ngrok.com) account; the free plan's static domain is
   enough.
 - A Lichess and/or Chess.com account (its username only).
@@ -59,6 +59,8 @@ Commands are for Bash (Git Bash on Windows).
 ```bash
 git clone <repository-url> mcp64
 cd mcp64
+mise trust
+mise install
 npm install
 cp .env.example .env
 ```

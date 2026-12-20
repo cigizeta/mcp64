@@ -104,9 +104,9 @@ never PowerShell or cmd: every command in a fenced block uses Bash syntax.
 - Code that launches processes cannot rely on a shell: spawn the real
   executable (e.g. the full path to `stockfish.exe`).
 
-## Toolchain: Volta, Node, TypeScript
+## Toolchain: mise, Node, TypeScript
 
-- Node is pinned with **Volta** through the `volta` field of `package.json`.
+- Node is pinned with **mise** through `mise.toml` at the repository root.
   Never suggest installing Node any other way.
 - TypeScript and every other tool are per-project dev dependencies, run
   through `npx` or npm scripts, never installed globally.
