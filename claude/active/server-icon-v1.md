@@ -2,8 +2,9 @@
 
 Status (2026-12-20): works. claude.ai shows the icon in the board's header
 inside the chat, beside "Open board", which the guidelines do not mention.
-Settings shows ngrok's logo, as expected. Not yet reported: the typecheck,
-the side panel and full screen.
+It also shows in the side panel's title bar, but the panel's tab keeps a
+generic icon. Settings shows ngrok's logo, as expected. Not yet reported:
+the typecheck and full screen.
 
 ## Goal
 
@@ -30,7 +31,9 @@ ngrok's.
 ## Design
 
 - `assets/mcp64-icon.svg` is the source: the twin of Aio64's icon (same
-  tile, board and colors), with a tilted plug and an amber cable.
+  tile, board and colors), with a plug and an amber cable. The plug lies on
+  its side: the first version, upright and tilted, looked like a devil
+  (prongs as horns, cable as tail).
 - `assets/mcp64-icon.png`, 128 px, is made from it by hand with one command
   and committed. The icon rarely changes, so it needs no build step and no
   new dependency.
@@ -51,4 +54,5 @@ ngrok's.
 - [ ] `npm run typecheck` passes;
 - [x] the server starts and sends the icon;
 - [x] the icon shows in the board's header inside the chat;
-- [ ] the icon shows in the side panel and in full screen.
+- [x] the icon shows in the side panel's title bar;
+- [ ] the icon shows in full screen.

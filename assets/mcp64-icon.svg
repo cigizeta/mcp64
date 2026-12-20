@@ -9,11 +9,11 @@
       <rect x="8" y="0" width="8" height="8"/>
       <rect x="0" y="8" width="8" height="8"/>
     </g>
-    <!-- cable: leaves the plug along its tilted axis, runs off the bottom edge -->
-    <path d="M7.13 11.51 C6.6 14 4.1 12.8 3.5 17" fill="none" stroke="#a0620a" stroke-width="1.3"/>
+    <!-- cable: leaves the plug along its axis, droops off the left edge -->
+    <path d="M4.4 8 C1.8 8 2.6 12 -1 12" fill="none" stroke="#a0620a" stroke-width="1.3"/>
   </g>
-  <!-- plug -->
-  <g transform="translate(8,7.4) rotate(12)" fill="#1f2328">
+  <!-- plug: on its side, because prongs pointing up look like horns -->
+  <g transform="translate(8.6,8) rotate(90)" fill="#1f2328">
     <rect x="-3.1" y="-5.6" width="1.5" height="4" rx="0.4"/>
     <rect x="1.6" y="-5.6" width="1.5" height="4" rx="0.4"/>
     <path d="M-4.2 -2.4 H4.2 V-0.4 C4.2 2 2.4 3.4 0 3.4 C-2.4 3.4 -4.2 2 -4.2 -0.4 Z" stroke="#1f2328" stroke-width="0.35" stroke-linejoin="round"/>
