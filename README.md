@@ -40,7 +40,7 @@ finished games are stored.
 ## Requirements
 
 - A Claude plan that allows custom connectors (claude.ai).
-- Node.js 24, pinned through [Volta](https://volta.sh) in `package.json`.
+- Node.js 24, pinned through [mise](https://mise.jdx.dev) in `mise.toml`.
 - An [ngrok](https://ngrok.com) account; the free plan's static domain is
   enough.
 - A Lichess and/or Chess.com account (its username only).
@@ -59,6 +59,8 @@ Commands are for Bash (Git Bash on Windows).
 ```bash
 git clone <repository-url> mcp64
 cd mcp64
+mise trust
+mise install
 npm install
 cp .env.example .env
 ```
@@ -161,6 +163,10 @@ This program is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
 or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
 License for more details: the full text is in `LICENSE`.
+
+As an additional term under section 7(e) of the license, no right is
+granted to use the name "mcp64" or its icon (`assets/mcp64-icon.*`) for a modified version. Forks are welcome, under another name and without the
+icon. Unmodified copies of this repository may of course keep both.
 
 The board widget runs Stockfish.js (Copyright (C) 2026 Chess.com, LLC,
 GPLv3), built from the Stockfish chess engine by the Stockfish team. Its

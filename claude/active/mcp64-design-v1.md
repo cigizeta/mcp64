@@ -91,8 +91,7 @@ Required from the start, because the ngrok URL is public.
 
 ## Stack and toolchain (Windows, Git Bash)
 
-- Node pinned with **Volta** in `package.json` (`"volta": {"node": ...}`),
-  the analogue of the Gradle wrapper. TypeScript is a per-project dev
+- Node pinned with **mise** in `mise.toml` (`[tools]`, `node = ...`), the analogue of the Gradle wrapper. TypeScript is a per-project dev
   dependency, never global; `npx tsc` to build, `tsx` in development.
 - No Angular-like framework; libraries allowed:
   - `@modelcontextprotocol/sdk` -- server, Streamable HTTP transport.
@@ -123,7 +122,7 @@ only.
 ## Steps
 
 0. **Feasibility checks (developer, mostly manual).**
-   - Volta installed on Windows; `node --version`.
+   - mise installed on Windows; `node --version`.
    - ngrok static domain reachable: `ngrok http --url=<domain> <port>`.
    - In claude.ai, Settings > Connectors > Add custom connector: check
      that the form offers a request-header field on the Pro account
